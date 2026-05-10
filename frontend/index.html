@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ma Sói Online - Chơi game Ma Sói cùng bạn bè trực tuyến">
+  <title>🐺 Ma Sói Online</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== ROLE REVEAL MODAL ===== -->
+  <div class="modal-overlay" id="role-modal">
+    <div class="glass-card modal" id="role-modal-content">
+      <h2>Vai Trò Của Bạn</h2>
+      <img id="modal-role-img" class="role-reveal-img" src="" alt="Role">
+      <h3 id="modal-role-name"></h3>
+      <p id="modal-role-team"></p>
+      <button class="btn btn-primary btn-sm" onclick="closeRoleModal()">Đã Hiểu!</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 1: LOBBY ===== -->
+  <div class="screen active" id="lobby-screen">
+    <div class="lobby-container glass-card">
+      <h1 class="game-logo">Ma Sói</h1>
+      <p class="game-subtitle">Online với bạn bè</p>
+
+      <div class="input-group">
+        <label for="player-name">Tên của bạn</label>
+        <input type="text" id="player-name" placeholder="Nhập tên..." maxlength="20" autocomplete="off">
+      </div>
+
+      <button class="btn btn-primary" id="btn-create-room" onclick="handleCreateRoom()">
+        🏠 Tạo Phòng Mới
+      </button>
+
+      <div class="divider">hoặc</div>
+
+      <div class="input-group">
+        <label for="room-code-input">Mã phòng</label>
+        <input type="text" id="room-code-input" placeholder="Nhập mã phòng (VD: ABC12)" maxlength="5"
+               style="text-transform:uppercase; text-align:center; font-size:1.3rem; letter-spacing:4px" autocomplete="off">
+      </div>
+
+      <button class="btn btn-secondary" id="btn-join-room" onclick="handleJoinRoom()">
+        🚪 Tham Gia Phòng
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: ROOM ===== -->
+  <div class="screen" id="room-screen">
+    <div class="room-container">
+      <div class="room-header">
+        <div class="room-code" id="room-code-display" title="Click để copy" onclick="copyRoomCode()">-----</div>
+        <div class="room-code-label">Mã phòng (click để copy)</div>
+      </div>
+
+      <div class="glass-card" style="margin-bottom:20px">
+        <h3 style="margin-bottom:16px; font-size:1rem; color:var(--text-secondary)">👥 Người Chơi</h3>
+        <div class="players-grid" id="players-grid"></div>
+      </div>
+
+      <!-- Host Config Panel -->
+      <div class="glass-card role-config" id="host-config-panel" style="display:none">
+        <h3>⚙️ Cấu Hình Vai Trò</h3>
+        <div id="role-config-list">
+          <div class="role-row wolf-role" data-role="soi_den">
+            <div class="role-info"><span class="role-icon">🐺</span><div><div class="role-label">Sói Đen</div><div class="role-team">Phe Sói</div></div></div>
+            <div class="counter"><button onclick="changeRole('soi_den',-1)">−</button><span class="count" id="count-soi_den">0</span><button onclick="changeRole('soi_den',1)">+</button></div>
+          </div>
+          <div class="role-row wolf-role" data-role="soi_nguyen">
+            <div class="role-info"><span class="role-icon">🐺</span><div><div class="role-label">Sói Nguyền</div><div class="role-team">Phe Sói</div></div></div>
+            <div class="counter"><button onclick="changeRole('soi_nguyen',-1)">−</button><span class="count" id="count-soi_nguyen">0</span><button onclick="changeRole('soi_nguyen',1)">+</button></div>
+          </div>
+          <div class="role-row village-role" data-role="tien_tri">
+            <div class="role-info"><span class="role-icon">🔮</span><div><div class="role-label">Tiên Tri</div><div class="role-team">Phe Dân</div></div></div>
+            <div class="counter"><button onclick="changeRole('tien_tri',-1)">−</button><span class="count" id="count-tien_tri">0</span><button onclick="changeRole('tien_tri',1)">+</button></div>
+          </div>
+          <div class="role-row village-role" data-role="bao_ve">
+            <div class="role-info"><span class="role-icon">🛡️</span><div><div class="role-label">Bảo Vệ</div><div class="role-team">Phe Dân</div></div></div>
+            <div class="counter"><button onclick="changeRole('bao_ve',-1)">−</button><span class="count" id="count-bao_ve">0</span><button onclick="changeRole('bao_ve',1)">+</button></div>
+          </div>
+          <div class="role-row village-role" data-role="phu_thuy">
+            <div class="role-info"><span class="role-icon">🧪</span><div><div class="role-label">Phù Thủy</div><div class="role-team">Phe Dân</div></div></div>
+            <div class="counter"><button onclick="changeRole('phu_thuy',-1)">−</button><span class="count" id="count-phu_thuy">0</span><button onclick="changeRole('phu_thuy',1)">+</button></div>
+          </div>
+          <div class="role-row village-role" data-role="tho_san">
+            <div class="role-info"><span class="role-icon">🏹</span><div><div class="role-label">Thợ Săn</div><div class="role-team">Phe Dân</div></div></div>
+            <div class="counter"><button onclick="changeRole('tho_san',-1)">−</button><span class="count" id="count-tho_san">0</span><button onclick="changeRole('tho_san',1)">+</button></div>
+          </div>
+          <div class="role-row village-role" data-role="nguoi_dan">
+            <div class="role-info"><span class="role-icon">🧑‍🌾</span><div><div class="role-label">Người Dân</div><div class="role-team">Phe Dân</div></div></div>
+            <div class="counter"><button onclick="changeRole('nguoi_dan',-1)">−</button><span class="count" id="count-nguoi_dan">0</span><button onclick="changeRole('nguoi_dan',1)">+</button></div>
+          </div>
+        </div>
+        <div class="config-summary" id="config-summary">Tổng vai trò: 0 / 0 người chơi</div>
+      </div>
+
+      <div class="room-actions" id="room-actions">
+        <button class="btn btn-primary" id="btn-start-game" style="display:none" onclick="handleStartGame()">⚔️ Bắt Đầu</button>
+        <button class="btn btn-danger btn-sm" onclick="handleLeaveRoom()">Rời Phòng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: GAME ===== -->
+  <div class="screen" id="game-screen">
+    <div class="game-container">
+      <div class="game-top-bar">
+        <div class="phase-indicator" id="phase-indicator">🌙 Đêm 1</div>
+        <div class="timer" id="game-timer"></div>
+      </div>
+
+      <!-- My Role -->
+      <div class="glass-card my-role-card" id="my-role-card">
+        <img id="my-role-img" class="role-image" src="" alt="Role">
+        <div class="role-details">
+          <h2 id="my-role-name">???</h2>
+          <div class="role-team-label" id="my-role-team"></div>
+          <div id="my-role-status" style="color:var(--text-muted); font-size:.85rem; margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <!-- Action Hint -->
+      <div class="action-hint" id="action-hint" style="display:none"></div>
+
+      <!-- Player Board -->
+      <div class="player-board" id="player-board"></div>
+
+      <!-- Action Panel -->
+      <div class="glass-card action-panel" id="action-panel" style="display:none">
+        <h3 id="action-title"></h3>
+        <p id="action-desc"></p>
+        <div class="action-buttons" id="action-buttons"></div>
+      </div>
+
+      <!-- Game Log -->
+      <div class="glass-card game-log" id="game-log">
+        <div class="log-entry">🎮 Game bắt đầu!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: RESULT ===== -->
+  <div class="screen" id="result-screen">
+    <div class="result-container">
+      <div class="winner-announcement" id="winner-announcement">
+        <h1 id="winner-title"></h1>
+        <p id="winner-subtitle"></p>
+      </div>
+      <div class="glass-card" style="margin-bottom:24px">
+        <h3 style="margin-bottom:16px; color:var(--gold)">📜 Tiết Lộ Vai Trò</h3>
+        <div class="roles-reveal" id="roles-reveal"></div>
+      </div>
+      <button class="btn btn-primary" id="btn-play-again" onclick="handlePlayAgain()">🔄 Chơi Lại</button>
+      <button class="btn btn-secondary" style="margin-top:12px" onclick="handleBackToLobby()">🏠 Về Trang Chủ</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+  <script src="/static/js/socket_client.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+web: cd backend && uvicorn main:combined_app --host 0.0.0.0 --port $PORT
