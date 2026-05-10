@@ -280,7 +280,7 @@ function onNightActionRequest(data) {
     if (data.wolf_teammates && data.wolf_teammates.length > 0) {
       document.getElementById('action-desc').textContent = 'Đồng đội sói: ' + data.wolf_teammates.map(w => w.name).join(', ');
     }
-    startTimer(20, null);
+    startTimer(60, null);
 
   } else if (step === 'seer') {
     showActionPanel('🔮 Soi Người', 'Chọn 1 người để xem họ có phải Sói không.', []);
@@ -292,7 +292,7 @@ function onNightActionRequest(data) {
       emitNightAction('seer', { target: selectedTarget });
       hideActionPanel(); clearSelectableBoard();
     }));
-    startTimer(15, null);
+    startTimer(60, null);
 
   } else if (step === 'guard') {
     showActionPanel('🛡️ Bảo Vệ', 'Chọn 1 người để bảo vệ đêm nay.', []);
@@ -304,7 +304,7 @@ function onNightActionRequest(data) {
       emitNightAction('guard', { target: selectedTarget });
       hideActionPanel(); clearSelectableBoard();
     }));
-    startTimer(15, null);
+    startTimer(60, null);
 
   } else if (step === 'witch') {
     showActionPanel('🧪 Phù Thủy', '', []);
@@ -336,7 +336,7 @@ function onNightActionRequest(data) {
       emitNightAction('witch', { heal: false, poison_target: null });
       hideActionPanel(); clearSelectableBoard();
     }));
-    startTimer(20, null);
+    startTimer(60, null);
   }
 }
 
@@ -391,7 +391,7 @@ function onHunterShootRequest(data) {
       emitHunterTarget(selectedTarget);
       hideActionPanel(); clearSelectableBoard();
     }));
-    startTimer(15, null);
+    startTimer(60, null);
   } else {
     showToast(`🏹 ${data.hunter_name} đang chọn người bắn...`, 'info');
   }

@@ -144,13 +144,13 @@ async def run_night_step(room_id):
             "poison_targets": poison_targets,
         }, to=witch_sid)
 
-    # Auto-timeout: nếu không hành động trong 20s → skip
+    # Auto-timeout: nếu không hành động trong 60s → skip
     await start_night_timeout(room_id, step)
 
 
 async def start_night_timeout(room_id, step):
-    """Timeout cho bước đêm - 20 giây."""
-    await asyncio.sleep(20)
+    """Timeout cho bước đêm - 60 giây."""
+    await asyncio.sleep(60)
     room = manager.get_room(room_id)
     if not room or room["state"] != STATE_NIGHT:
         return
@@ -219,8 +219,8 @@ async def resolve_night_and_transition(room_id):
 
 
 async def _hunter_timeout(room_id, hunter_sid):
-    """Timeout cho thợ săn bắn - 15s."""
-    await asyncio.sleep(15)
+    """Timeout cho thợ săn bắn - 60s."""
+    await asyncio.sleep(60)
     room = manager.get_room(room_id)
     if not room or room["state"] != "HUNTER_SHOOT":
         return
